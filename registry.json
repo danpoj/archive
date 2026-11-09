@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "archive",
+  "homepage": "https://YOUR_DOMAIN",
+  "items": [
+    {
+      "name": "draggable",
+      "type": "registry:component",
+      "title": "Draggable",
+      "description": "A horizontal scroll container that can be scrolled by dragging with a mouse or touch.",
+      "dependencies": [],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/components/docs/draggable/primitive.tsx",
+          "type": "registry:component",
+          "target": "components/draggable.tsx"
+        }
+      ]
+    }
+  ]
+}

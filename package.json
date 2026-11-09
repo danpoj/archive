@@ -7,7 +7,8 @@
     "dev": "fumapress dev",
     "build": "fumapress build",
     "start": "fumapress start",
-    "types:check": "tsc --noEmit"
+    "types:check": "tsc --noEmit",
+    "registry": "shadcn registry add @danpoj-archive=https://danpoj-archive.vercel.app/r/{name}.json"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

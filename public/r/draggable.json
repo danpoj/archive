@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "draggable",
+  "title": "Draggable",
+  "description": "A horizontal scroll container that can be scrolled by dragging with a mouse or touch.",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": [
+    {
+      "path": "src/components/docs/draggable/primitive.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { ComponentProps, useRef } from 'react'\n\nexport const Draggable = ({\n  children,\n  className,\n  ...props\n}: ComponentProps<'div'>) => {\n  const ref = useRef<HTMLDivElement>(null!)\n  const data = useRef({ active: false, startX: 0, scrollLeft: 0 })\n\n  return (\n    <div\n      {...props}\n      ref={ref}\n      onPointerDown={(e) => {\n        data.current = {\n          active: true,\n          startX: e.clientX,\n          scrollLeft: ref.current.scrollLeft,\n        }\n      }}\n      onPointerEnter={() => {\n        data.current.active = false\n      }}\n      onPointerMove={(e) => {\n        if (!data.current.active) return\n        const dx = e.clientX - data.current.startX\n        ref.current.scrollLeft = data.current.scrollLeft - dx\n      }}\n      onPointerUp={() => {\n        data.current.active = false\n      }}\n      className={cn(\n        'not-prose flex overflow-x-auto scroll-fade-x scroll-fade-4 scrollbar-none cursor-grab active:cursor-grabbing select-none',\n        className,\n      )}\n    >\n      {children}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/draggable.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
