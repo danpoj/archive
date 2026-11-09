@@ -1,8 +1,128 @@
 ---
-title: My Page
-description: Hello World
+title: Draggable
+description: A horizontal scroll container that can be scrolled by dragging with a mouse or touch.
 ---
 
-## Overview
+import { DraggableDemo_1, DraggableDemo_2 } from '@/components/docs/draggable'
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
 
-This is my first document.
+`Draggable` is a horizontal scroll container. Drag the content left or right with a mouse, pen, or touch to scroll it. Native scrolling with a trackpad, mouse wheel, or scrollbar still works.
+
+## Examples
+
+<Tabs items={['Example-1', 'Code']}>
+  <Tab value='Example-1'>
+    <DraggableDemo_1 />
+  </Tab>
+  <Tab value='Code'>
+  ```tsx
+import { images } from '@/lib/constants'
+
+export const DraggableDemo_1 = () => {
+  return (
+    <Draggable className='p-2 gap-3'>
+      {images.map((image) => (
+        <div
+          key={image.id}
+          className='relative w-62 h-82 shrink-0 rounded-lg overflow-hidden'
+        >
+          <img
+            src={image.url}
+            draggable={false}
+            className='size-full object-cover'
+          />
+          <div className='absolute inset-x-0 bottom-0 bg-linear-to-t from-black to-transparent text-white p-4 pt-16'>
+            <p className='font-bold text-white/90'>{image.title}</p>
+            <p className='text-white/70 text-sm'>{image.description}</p>
+          </div>
+        </div>
+      ))}
+    </Draggable>
+  )
+}
+```
+  </Tab>
+</Tabs>
+
+<Tabs items={['Example-2', 'Code']}>
+  <Tab value='Example-2'>
+  <DraggableDemo_2 />
+  </Tab>
+  <Tab value='Code'>
+```tsx
+import { words } from '@/lib/constants'
+import { Badge } from '@/components/ui/badge'
+
+export const DraggableDemo_2 = () => {
+  return (
+    <Draggable className='p-2 gap-2'>
+      {words.map((word) => (
+        <Badge key={word.id} variant='outline'>
+          {word.text}
+        </Badge>
+      ))}
+    </Draggable>
+  )
+}
+```
+  </Tab>
+</Tabs>
+
+## Source
+
+Wrap any items in `Draggable`.
+
+```tsx title="draggable.tsx"
+'use client'
+
+import { ComponentProps, useRef } from 'react'
+import { cn } from 'cn'
+
+export const Draggable = ({
+  children,
+  className,
+  ...props
+}: ComponentProps<'div'>) => {
+  const ref = useRef<HTMLDivElement>(null!)
+  const data = useRef({ active: false, startX: 0, scrollLeft: 0 })
+
+  return (
+    <div
+      {...props}
+      ref={ref}
+      onPointerDown={(e) => {
+        data.current = {
+          active: true,
+          startX: e.clientX,
+          scrollLeft: ref.current.scrollLeft,
+        }
+      }}
+      onPointerEnter={() => {
+        data.current.active = false
+      }}
+      onPointerMove={(e) => {
+        if (!data.current.active) return
+        const dx = e.clientX - data.current.startX
+        ref.current.scrollLeft = data.current.scrollLeft - dx
+      }}
+      onPointerUp={() => {
+        data.current.active = false
+      }}
+      className={cn(
+        'not-prose flex overflow-x-auto scroll-fade-x scroll-fade-4 scrollbar-none cursor-grab active:cursor-grabbing select-none',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+```
+
+## Props
+
+| Prop        | Type                    | Description                                                                           |
+| ----------- | ----------------------- | ------------------------------------------------------------------------------------- |
+| `children`  | `ReactNode`             | The items to scroll horizontally.                                                     |
+| `className` | `string`                | Extra classes merged with the default styles. Use it for `gap`, `padding`, and so on. |
+| `...props`  | `ComponentProps<'div'>` | Any other `div` attributes are passed to the root element.                            |
