@@ -1,0 +1,45 @@
+---
+title: Carousel
+description: A large image viewer with a thumbnail list, hover arrows, a position counter, and drag or click navigation.
+---
+
+import { CarouselDemo_1 } from '@/components/docs/carousel/demo'
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+
+`Carousel` shows one large image at a time with a thumbnail list on the left. Hover over the image to show the `<` and `>` buttons. Click and drag the large image left or right to move between images, or click a thumbnail to jump to it.
+
+## Examples
+
+<Tabs items={['Example-1', 'Code']}>
+  <Tab value='Example-1'>
+
+<CarouselDemo_1 />
+
+  </Tab>
+  <Tab value='Code'>
+
+```tsx
+import { images } from '@/lib/constants'
+import { Carousel } from './primitive'
+
+export const CarouselDemo_1 = () => {
+  return <Carousel images={images} className='max-w-xl' />
+}
+```
+
+  </Tab>
+</Tabs>
+
+## Usage
+
+```tsx
+<Carousel images={[{ id: 1, url: '/a.png', title: 'A' }]} />
+```
+
+## Props
+
+| Prop                | Type                                     | Description                                                             |
+| ------------------- | ---------------------------------------- | ----------------------------------------------------------------------- |
+| `images`            | `CarouselImage[]`                        | The images to show. Each item has `id`, `url`, and an optional `title`. |
+| `className`         | `string`                                 | Extra classes merged with the root element. Use it to set the width.    |
+| `thumbnailPosition` | `'left' \| 'right' \| 'top' \| 'bottom'` | Where the thumbnail list is placed. Defaults to `'left'`.               |
