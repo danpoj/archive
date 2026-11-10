@@ -22,6 +22,6 @@
   "menuColor": "inverted-translucent",
   "menuAccent": "subtle",
   "registries": {
-    "@danpoj-archive": "https://danpoj-archive.vercel.app/r/{name}.json"
+    "@danpoj-archive": "https://docs.danpoj.site/r/{name}.json"
   }
 }
