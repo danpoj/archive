@@ -4,7 +4,9 @@
   "title": "Draggable",
   "description": "A horizontal scroll container that can be scrolled by dragging with a mouse or touch.",
   "dependencies": [],
-  "registryDependencies": ["utils"],
+  "registryDependencies": [
+    "utils"
+  ],
   "files": [
     {
       "path": "src/components/docs/draggable/primitive.tsx",

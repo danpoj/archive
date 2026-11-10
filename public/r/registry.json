@@ -17,6 +17,21 @@
           "target": "components/draggable.tsx"
         }
       ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:component",
+      "title": "Carousel",
+      "description": "A large image viewer with an optional thumbnail list, hover arrows, a position counter, drag or click navigation, and a fullscreen view.",
+      "dependencies": ["motion", "@tabler/icons-react"],
+      "registryDependencies": ["utils", "button"],
+      "files": [
+        {
+          "path": "src/components/docs/carousel/primitive.tsx",
+          "type": "registry:component",
+          "target": "components/carousel.tsx"
+        }
+      ]
     }
   ]
 }
