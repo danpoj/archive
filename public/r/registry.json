@@ -32,6 +32,21 @@
           "target": "components/carousel.tsx"
         }
       ]
+    },
+    {
+      "name": "sticky-header",
+      "type": "registry:component",
+      "title": "Sticky Header",
+      "description": "A header that scrolls away with the page and becomes a fixed bar at the top once you scroll past it.",
+      "dependencies": [],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "src/components/docs/stickey-header/primitive.tsx",
+          "type": "registry:component",
+          "target": "components/header.tsx"
+        }
+      ]
     }
   ]
 }

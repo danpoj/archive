@@ -1,0 +1,184 @@
+---
+title: Sticky Header
+description: A header that scrolls away with the page and becomes a fixed bar at the top once you scroll past it.
+---
+
+import { StickyHeaderDemo_1 } from '@/components/docs/stickey-header/demo'
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+
+`Header` sits in the normal page flow, so it scrolls away with the content. After you scroll past it, it switches to `fixed` and stays at the top of the screen.
+
+- Scroll down to see the header leave the screen, then the fixed bar appears at the top.
+- Scroll back up and the header returns to its original position.
+- The space it occupied is kept as a placeholder, so the content below does not jump.
+- Use the `threshold` prop to choose how many pixels to scroll before the header becomes fixed.
+
+## Installation
+
+<Tabs groupId='installation-method' persist items={['CLI', 'Manual setup']}>
+  <Tab value='CLI'>
+
+<Tabs groupId='package-manager' persist items={['bun', 'pnpm', 'npm', 'yarn']}>
+  <Tab value='bun'>
+
+```bash
+bunx --bun shadcn@latest add https://docs.danpoj.site/r/sticky-header.json
+```
+
+  </Tab>
+  <Tab value='pnpm'>
+
+```bash
+pnpm dlx shadcn@latest add https://docs.danpoj.site/r/sticky-header.json
+```
+
+  </Tab>
+  <Tab value='npm'>
+
+```bash
+npx shadcn@latest add https://docs.danpoj.site/r/sticky-header.json
+```
+
+  </Tab>
+  <Tab value='yarn'>
+
+```bash
+yarn dlx shadcn@latest add https://docs.danpoj.site/r/sticky-header.json
+```
+
+  </Tab>
+</Tabs>
+
+Running the command above installs the `header` component. It has no extra npm dependencies.
+
+  </Tab>
+  <Tab value='Manual setup'>
+
+Create `components/header.tsx` and paste in the code below. The examples on this page import `Header` from `@/components/header`, so the file must be at this path. The file also uses `cn` from `@/lib/utils`, which `shadcn init` creates for you.
+
+```tsx title="header.tsx" lineNumbers
+'use client'
+
+import { cn } from '@/lib/utils'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+
+const getScrollParent = (el: HTMLElement): HTMLElement | null => {
+  let node = el.parentElement
+  while (node) {
+    if (/(auto|scroll)/.test(getComputedStyle(node).overflowY)) return node
+    node = node.parentElement
+  }
+  return null
+}
+
+export const Header = ({
+  children,
+  className,
+  threshold = 100,
+}: {
+  children?: ReactNode
+  className?: string
+  threshold?: number
+}) => {
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+  const [height, setHeight] = useState<number | null>(null)
+  const [fixed, setFixed] = useState(false)
+
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header) return
+    const ro = new ResizeObserver(() => setHeight(header.offsetHeight))
+    ro.observe(header)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current
+    if (!wrapper) return
+    const root = getScrollParent(wrapper)
+
+    const update = () => {
+      const rootTop = root ? root.getBoundingClientRect().top : 0
+      // 헤더 원래 위치에서 스크롤된 거리
+      const scrolled = rootTop - wrapper.getBoundingClientRect().top
+      setFixed(scrolled > 0 && scrolled >= threshold)
+    }
+
+    update()
+    const target: HTMLElement | Window = root ?? window
+    target.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      target.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [threshold])
+
+  return (
+    <div
+      ref={wrapperRef}
+      className='not-prose w-full'
+      style={{ height: fixed && height !== null ? height : undefined }}
+    >
+      <header
+        ref={headerRef}
+        className={cn(
+          'inset-x-0 top-0 z-50 flex h-16 w-full items-center justify-between gap-4 border-b bg-background/80 px-6 backdrop-blur',
+          fixed ? 'fixed' : 'relative',
+          className,
+        )}
+      >
+        {children}
+      </header>
+    </div>
+  )
+}
+```
+
+  </Tab>
+</Tabs>
+
+## Usage
+
+Put the `Header` at the top of your content and pass the header's items as `children`. The fixed state is only visible when the content around it scrolls, so keep the header inside a page or a scrolling container.
+
+<Tabs items={['Example', 'Code']}>
+  <Tab value='Example'>
+
+<StickyHeaderDemo_1 />
+
+  </Tab>
+  <Tab value='Code'>
+
+```tsx lineNumbers
+import { Header } from '@/components/header'
+
+export const Page = () => {
+  return (
+    <>
+      <Header threshold={200}>
+        <span className='font-semibold'>Logo</span>
+        <nav className='flex gap-4 text-sm text-muted-foreground'>
+          <button>Home</button>
+          <button>About</button>
+          <button>Contact</button>
+        </nav>
+      </Header>
+
+      <main>{/* page content */}</main>
+    </>
+  )
+}
+```
+
+  </Tab>
+</Tabs>
+
+## Props
+
+| Prop        | Type        | Default | Description                                                                                                                      |
+| ----------- | ----------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `children`  | `ReactNode` | -       | The content of the header, such as a logo, navigation, or buttons.                                                               |
+| `threshold` | `number`    | `100`   | How many pixels to scroll from the header's original position before it becomes fixed. `0` makes it fixed as soon as you scroll. |
+| `className` | `string`    | -       | Extra classes merged with the header element. Use it to change the height, padding, or colors.                                   |

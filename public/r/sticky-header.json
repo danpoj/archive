@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticky-header",
+  "title": "Sticky Header",
+  "description": "A header that scrolls away with the page and becomes a fixed bar at the top once you scroll past it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/docs/stickey-header/primitive.tsx",
+      "content": "'use client'\n\nimport { cn } from '@/lib/utils'\nimport { useEffect, useRef, useState, type ReactNode } from 'react'\n\nconst getScrollParent = (el: HTMLElement): HTMLElement | null => {\n  let node = el.parentElement\n  while (node) {\n    if (/(auto|scroll)/.test(getComputedStyle(node).overflowY)) return node\n    node = node.parentElement\n  }\n  return null\n}\n\nexport const StickyHeader = ({\n  children,\n  className,\n  threshold = 100,\n}: {\n  children?: ReactNode\n  className?: string\n  threshold?: number\n}) => {\n  const wrapperRef = useRef<HTMLDivElement>(null)\n  const headerRef = useRef<HTMLElement>(null)\n  const [height, setHeight] = useState<number | null>(null)\n  const [fixed, setFixed] = useState(false)\n\n  useEffect(() => {\n    const header = headerRef.current\n    if (!header) return\n    const ro = new ResizeObserver(() => setHeight(header.offsetHeight))\n    ro.observe(header)\n    return () => ro.disconnect()\n  }, [])\n\n  useEffect(() => {\n    const wrapper = wrapperRef.current\n    if (!wrapper) return\n    const root = getScrollParent(wrapper)\n\n    const update = () => {\n      const rootTop = root ? root.getBoundingClientRect().top : 0\n      // 헤더 원래 위치에서 스크롤된 거리\n      const scrolled = rootTop - wrapper.getBoundingClientRect().top\n      setFixed(scrolled > 0 && scrolled >= threshold)\n    }\n\n    update()\n    const target: HTMLElement | Window = root ?? window\n    target.addEventListener('scroll', update, { passive: true })\n    window.addEventListener('resize', update)\n    return () => {\n      target.removeEventListener('scroll', update)\n      window.removeEventListener('resize', update)\n    }\n  }, [threshold])\n\n  return (\n    <div\n      ref={wrapperRef}\n      className='not-prose w-full'\n      style={{ height: fixed && height !== null ? height : undefined }}\n    >\n      <header\n        ref={headerRef}\n        className={cn(\n          'inset-x-0 top-0 z-50 flex h-16 w-full items-center justify-between gap-4 border-b bg-background/80 px-6 backdrop-blur',\n          fixed ? 'fixed' : 'relative',\n          className,\n        )}\n      >\n        {children}\n      </header>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/header.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
