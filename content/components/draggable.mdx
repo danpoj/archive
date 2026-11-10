@@ -8,10 +8,14 @@ import {
   DraggableDemo_2,
 } from '@/components/docs/draggable/demo'
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Step, Steps } from 'fumadocs-ui/components/steps'
 
 `Draggable` is a horizontal scroll container. Drag the content left or right with a mouse, pen, or touch to scroll it. Native scrolling with a trackpad, mouse wheel, or scrollbar still works.
 
 ## Installation
+
+<Tabs groupId='installation-method' persist items={['CLI', 'Manual setup']}>
+  <Tab value='CLI'>
 
 <Tabs groupId='package-manager' persist items={['bun', 'pnpm', 'npm', 'yarn']}>
   <Tab value='bun'>
@@ -44,11 +48,78 @@ yarn dlx shadcn@latest add https://danpoj-archive.vercel.app/r/draggable.json
   </Tab>
 </Tabs>
 
+Running the command above installs the `draggable` component into your project. It also uses the `cn` helper from `@/lib/utils`, which the shadcn CLI adds if your project doesn't have it yet.
+
+  </Tab>
+  <Tab value='Manual setup'>
+
+Manual setup adds the file yourself instead of using the CLI. `Draggable` doesn't need any packages or other shadcn components, so there is only one step.
+
+<Steps>
+<Step>
+
+### Add the source
+
+Wrap any items in `Draggable`. Create `components/draggable.tsx` and paste in the code below. The file uses `cn` from `@/lib/utils`, which `shadcn init` creates for you.
+
+```tsx title="draggable.tsx"
+'use client'
+
+import { cn } from '@/lib/utils'
+import { ComponentProps, useRef } from 'react'
+
+export const Draggable = ({
+  children,
+  className,
+  ...props
+}: ComponentProps<'div'>) => {
+  const ref = useRef<HTMLDivElement>(null!)
+  const data = useRef({ active: false, startX: 0, scrollLeft: 0 })
+
+  return (
+    <div
+      {...props}
+      ref={ref}
+      onPointerDown={(e) => {
+        data.current = {
+          active: true,
+          startX: e.clientX,
+          scrollLeft: ref.current.scrollLeft,
+        }
+      }}
+      onPointerEnter={() => {
+        data.current.active = false
+      }}
+      onPointerMove={(e) => {
+        if (!data.current.active) return
+        const dx = e.clientX - data.current.startX
+        ref.current.scrollLeft = data.current.scrollLeft - dx
+      }}
+      onPointerUp={() => {
+        data.current.active = false
+      }}
+      className={cn(
+        'not-prose flex overflow-x-auto scroll-fade-x scroll-fade-4 scrollbar-none cursor-grab active:cursor-grabbing select-none',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+```
+
+</Step>
+</Steps>
+
+  </Tab>
+</Tabs>
+
 ## Examples
 
 <Tabs items={['Example-1', 'Code']}>
   <Tab value='Example-1'>
-    <DraggableDemo_1 />
+  <DraggableDemo_1 />
   </Tab>
   <Tab value='Code'>
   ```tsx
@@ -103,57 +174,6 @@ export const DraggableDemo_2 = () => {
 ```
   </Tab>
 </Tabs>
-
-## Source
-
-Wrap any items in `Draggable`.
-
-```tsx title="draggable.tsx"
-'use client'
-
-import { ComponentProps, useRef } from 'react'
-import { cn } from 'cn'
-
-export const Draggable = ({
-  children,
-  className,
-  ...props
-}: ComponentProps<'div'>) => {
-  const ref = useRef<HTMLDivElement>(null!)
-  const data = useRef({ active: false, startX: 0, scrollLeft: 0 })
-
-  return (
-    <div
-      {...props}
-      ref={ref}
-      onPointerDown={(e) => {
-        data.current = {
-          active: true,
-          startX: e.clientX,
-          scrollLeft: ref.current.scrollLeft,
-        }
-      }}
-      onPointerEnter={() => {
-        data.current.active = false
-      }}
-      onPointerMove={(e) => {
-        if (!data.current.active) return
-        const dx = e.clientX - data.current.startX
-        ref.current.scrollLeft = data.current.scrollLeft - dx
-      }}
-      onPointerUp={() => {
-        data.current.active = false
-      }}
-      className={cn(
-        'not-prose flex overflow-x-auto scroll-fade-x scroll-fade-4 scrollbar-none cursor-grab active:cursor-grabbing select-none',
-        className,
-      )}
-    >
-      {children}
-    </div>
-  )
-}
-```
 
 ## Props
 

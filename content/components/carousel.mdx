@@ -11,6 +11,7 @@ import {
   CarouselDemo_5,
 } from '@/components/docs/carousel/demo'
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
+import { Step, Steps } from 'fumadocs-ui/components/steps'
 
 `Carousel` shows one large image at a time. Use the `position` prop to place a thumbnail list beside the image, or leave it out to show the image alone.
 
@@ -20,6 +21,9 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs'
 - Click the fullscreen button to view the current image over a dark backdrop. Use `<` and `>` (or the arrow keys) to move between images, and click anywhere or press `Escape` to close.
 
 ## Installation
+
+<Tabs groupId='installation-method' persist items={['CLI', 'Manual setup']}>
+  <Tab value='CLI'>
 
 <Tabs groupId='package-manager' persist items={['bun', 'pnpm', 'npm', 'yarn']}>
   <Tab value='bun'>
@@ -54,149 +58,95 @@ yarn dlx shadcn@latest add https://danpoj-archive.vercel.app/r/carousel.json
 
 Running the command above installs the `carousel` component along with its dependencies: the shadcn `button` component (used for the arrow and fullscreen buttons) and the `motion` package (used for the spring animation and the fullscreen view).
 
-## Examples
+  </Tab>
+  <Tab value='Manual setup'>
 
-### Thumbnails on the left
+Manual setup adds the files yourself instead of using the CLI. There are three steps: add the shadcn `button`, install `motion`, and add the carousel source.
 
-<Tabs items={['Example-1', 'Code']}>
-  <Tab value='Example-1'>
+<Steps>
+<Step>
 
-<CarouselDemo_1 />
+### Add the shadcn button
+
+The arrow buttons and the fullscreen button use the shadcn `Button` component. Add it with the shadcn CLI. The command saves it to `components/ui/button.tsx`, and the carousel imports it from `@/components/ui/button`.
+
+<Tabs groupId='package-manager' persist items={['bun', 'pnpm', 'npm', 'yarn']}>
+  <Tab value='bun'>
+
+```bash
+bunx --bun shadcn@latest add button
+```
 
   </Tab>
-  <Tab value='Code'>
+  <Tab value='pnpm'>
 
-```tsx
-import { images } from '@/lib/constants'
-import { Carousel } from '@/components/carousel'
+```bash
+pnpm dlx shadcn@latest add button
+```
 
-export const CarouselDemo_1 = () => {
-  return (
-    <Carousel
-      position='left'
-      images={images.map((image) => image.url)}
-      className='max-w-120'
-    />
-  )
-}
+  </Tab>
+  <Tab value='npm'>
+
+```bash
+npx shadcn@latest add button
+```
+
+  </Tab>
+  <Tab value='yarn'>
+
+```bash
+yarn dlx shadcn@latest add button
 ```
 
   </Tab>
 </Tabs>
 
-### Thumbnails on the right
+</Step>
 
-<Tabs items={['Example-2', 'Code']}>
-  <Tab value='Example-2'>
+<Step>
 
-<CarouselDemo_2 />
+### Install motion
+
+The spring slide animation and the fullscreen view use `motion`. The source also imports its icons from `@tabler/icons-react`, so install that package at the same time.
+
+<Tabs groupId='package-manager' persist items={['bun', 'pnpm', 'npm', 'yarn']}>
+  <Tab value='bun'>
+
+```bash
+bun add motion @tabler/icons-react
+```
 
   </Tab>
-  <Tab value='Code'>
+  <Tab value='pnpm'>
 
-```tsx
-import { images } from '@/lib/constants'
-import { Carousel } from '@/components/carousel'
+```bash
+pnpm add motion @tabler/icons-react
+```
 
-export const CarouselDemo_2 = () => {
-  return (
-    <Carousel
-      position='right'
-      images={images.map((image) => image.url)}
-      className='max-w-120'
-    />
-  )
-}
+  </Tab>
+  <Tab value='npm'>
+
+```bash
+npm install motion @tabler/icons-react
+```
+
+  </Tab>
+  <Tab value='yarn'>
+
+```bash
+yarn add motion @tabler/icons-react
 ```
 
   </Tab>
 </Tabs>
 
-### Thumbnails on the top
+</Step>
 
-<Tabs items={['Example-3', 'Code']}>
-  <Tab value='Example-3'>
+<Step>
 
-<CarouselDemo_3 />
+### Add the source
 
-  </Tab>
-  <Tab value='Code'>
-
-```tsx
-import { images } from '@/lib/constants'
-import { Carousel } from '@/components/carousel'
-
-export const CarouselDemo_3 = () => {
-  return (
-    <Carousel
-      position='top'
-      images={images.map((image) => image.url)}
-      className='max-w-120'
-    />
-  )
-}
-```
-
-  </Tab>
-</Tabs>
-
-### Thumbnails on the bottom
-
-<Tabs items={['Example-4', 'Code']}>
-  <Tab value='Example-4'>
-
-<CarouselDemo_4 />
-
-  </Tab>
-  <Tab value='Code'>
-
-```tsx
-import { images } from '@/lib/constants'
-import { Carousel } from '@/components/carousel'
-
-export const CarouselDemo_4 = () => {
-  return (
-    <Carousel
-      position='bottom'
-      images={images.map((image) => image.url)}
-      className='max-w-120'
-    />
-  )
-}
-```
-
-  </Tab>
-</Tabs>
-
-### Without thumbnails
-
-When `position` is not passed, the carousel shows only the large image, the arrows, and the counter.
-
-<Tabs items={['Example-5', 'Code']}>
-  <Tab value='Example-5'>
-
-<CarouselDemo_5 />
-
-  </Tab>
-  <Tab value='Code'>
-
-```tsx
-import { images } from '@/lib/constants'
-import { Carousel } from '@/components/carousel'
-
-export const CarouselDemo_5 = () => {
-  return (
-    <Carousel images={images.map((image) => image.url)} className='max-w-120' />
-  )
-}
-```
-
-  </Tab>
-</Tabs>
-
-## Source
-
-The full source of `carousel.tsx`, the file the install command adds to your project.
+Create `components/carousel.tsx` and paste in the code below. The examples on this page import `Carousel` from `@/components/carousel`, so the file must be at this path. The file also uses `cn` from `@/lib/utils`, which `shadcn init` creates for you.
 
 ```tsx title="carousel.tsx"
 'use client'
@@ -591,6 +541,152 @@ export const Carousel = ({
   )
 }
 ```
+
+</Step>
+</Steps>
+
+  </Tab>
+</Tabs>
+
+## Examples
+
+### Thumbnails on the left
+
+<Tabs items={['Example-1', 'Code']}>
+  <Tab value='Example-1'>
+
+<CarouselDemo_1 />
+
+  </Tab>
+  <Tab value='Code'>
+
+```tsx
+import { images } from '@/lib/constants'
+import { Carousel } from '@/components/carousel'
+
+export const CarouselDemo_1 = () => {
+  return (
+    <Carousel
+      position='left'
+      images={images.map((image) => image.url)}
+      className='max-w-120'
+    />
+  )
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Thumbnails on the right
+
+<Tabs items={['Example-2', 'Code']}>
+  <Tab value='Example-2'>
+
+<CarouselDemo_2 />
+
+  </Tab>
+  <Tab value='Code'>
+
+```tsx
+import { images } from '@/lib/constants'
+import { Carousel } from '@/components/carousel'
+
+export const CarouselDemo_2 = () => {
+  return (
+    <Carousel
+      position='right'
+      images={images.map((image) => image.url)}
+      className='max-w-120'
+    />
+  )
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Thumbnails on the top
+
+<Tabs items={['Example-3', 'Code']}>
+  <Tab value='Example-3'>
+
+<CarouselDemo_3 />
+
+  </Tab>
+  <Tab value='Code'>
+
+```tsx
+import { images } from '@/lib/constants'
+import { Carousel } from '@/components/carousel'
+
+export const CarouselDemo_3 = () => {
+  return (
+    <Carousel
+      position='top'
+      images={images.map((image) => image.url)}
+      className='max-w-120'
+    />
+  )
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Thumbnails on the bottom
+
+<Tabs items={['Example-4', 'Code']}>
+  <Tab value='Example-4'>
+
+<CarouselDemo_4 />
+
+  </Tab>
+  <Tab value='Code'>
+
+```tsx
+import { images } from '@/lib/constants'
+import { Carousel } from '@/components/carousel'
+
+export const CarouselDemo_4 = () => {
+  return (
+    <Carousel
+      position='bottom'
+      images={images.map((image) => image.url)}
+      className='max-w-120'
+    />
+  )
+}
+```
+
+  </Tab>
+</Tabs>
+
+### Without thumbnails
+
+When `position` is not passed, the carousel shows only the large image, the arrows, and the counter.
+
+<Tabs items={['Example-5', 'Code']}>
+  <Tab value='Example-5'>
+
+<CarouselDemo_5 />
+
+  </Tab>
+  <Tab value='Code'>
+
+```tsx
+import { images } from '@/lib/constants'
+import { Carousel } from '@/components/carousel'
+
+export const CarouselDemo_5 = () => {
+  return (
+    <Carousel images={images.map((image) => image.url)} className='max-w-120' />
+  )
+}
+```
+
+  </Tab>
+</Tabs>
 
 ## Props
 
