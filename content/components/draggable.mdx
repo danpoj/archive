@@ -62,7 +62,7 @@ Manual setup adds the file yourself instead of using the CLI. `Draggable` doesn'
 
 Wrap any items in `Draggable`. Create `components/draggable.tsx` and paste in the code below. The file uses `cn` from `@/lib/utils`, which `shadcn init` creates for you.
 
-```tsx title="draggable.tsx"
+```tsx title="draggable.tsx" lineNumbers
 'use client'
 
 import { cn } from '@/lib/utils'
@@ -122,7 +122,7 @@ export const Draggable = ({
   <DraggableDemo_1 />
   </Tab>
   <Tab value='Code'>
-  ```tsx
+  ```tsx lineNumbers
 import { images } from '@/lib/constants'
 
 export const DraggableDemo_1 = () => {
@@ -156,7 +156,7 @@ export const DraggableDemo_1 = () => {
   <DraggableDemo_2 />
   </Tab>
   <Tab value='Code'>
-```tsx
+```tsx lineNumbers
 import { words } from '@/lib/constants'
 import { Badge } from '@/components/ui/badge'
 
