@@ -51,20 +51,15 @@ const components: ComponentEntry[] = Object.entries(rawModules)
 
 export const ComponentList = () => {
   return (
-    <ul className='not-prose flex flex-col gap-4'>
+    <ul className=''>
       {components.map((component) => (
         <li key={component.slug}>
           <Link
             href={component.href}
-            className='font-medium underline underline-offset-4'
+            className='font-medium no-underline hover:underline'
           >
             {component.title}
           </Link>
-          {component.description && (
-            <p className='text-sm text-muted-foreground'>
-              {component.description}
-            </p>
-          )}
         </li>
       ))}
     </ul>
