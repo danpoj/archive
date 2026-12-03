@@ -21,7 +21,7 @@ export default createPress(docs.toFumadocsSource()).config({
   site: {
     name: "archive",
     // the URL where your site is deployed, needed for SEO features like sitemap:
-    // baseUrl: "https://example.com",
+    baseUrl: "https://docs.danpoj.site",
   },
   head: [
     { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
