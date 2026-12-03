@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "archive",
-  "homepage": "https://YOUR_DOMAIN",
+  "homepage": "https://docs.danpoj.site",
   "items": [
     {
       "name": "draggable",
